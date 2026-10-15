@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo noupdate="1">
     <record id="thailand_pit" model="personal.income.tax">
+        <!-- Personal income tax rates in effect since 2017 -->
+        <field name="calendar_year">2017</field>
         <field name="active" eval="True" />
     </record>
 
@@ -56,14 +58,14 @@
         <field name="pit_id" ref="l10n_th_account_tax.thailand_pit" />
         <field name="sequence" eval="7" />
         <field name="income_from">2000000.0</field>
-        <field name="income_to">4000000.0</field>
+        <field name="income_to">5000000.0</field>
         <field name="tax_rate">30.0</field>
     </record>
 
     <record id="thailand_pit_rate_35" model="personal.income.tax.rate">
         <field name="pit_id" ref="l10n_th_account_tax.thailand_pit" />
         <field name="sequence" eval="7" />
-        <field name="income_from">4000000.0</field>
+        <field name="income_from">5000000.0</field>
         <field name="income_to">99999999999.0</field>
         <field name="tax_rate">35.0</field>
     </record>
