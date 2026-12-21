@@ -381,6 +381,7 @@ functions commonly used in Thai-specific contexts.</p>
 <ul class="simple">
 <li>Conversion between Arabic and Thai numerals</li>
 <li>Thai month name and Buddhist calendar (Thai year) conversion</li>
+<li>Normalization of Thai text typed with look-alike characters</li>
 <li>Thai font support:<ul>
 <li>Font <tt class="docutils literal">THBaijam</tt></li>
 <li>Font <tt class="docutils literal">THChakraPetch</tt></li>
@@ -453,7 +454,11 @@ model in your own modules.</p>
 
 </span><span class="n">formatted_date_numeric_month</span> <span class="o">=</span> <span class="n">thai_utils</span><span class="o">.</span><span class="n">format_thai_date</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">month_format</span><span class="o">=</span><span class="s2">&quot;numeric&quot;</span><span class="p">,</span> <span class="n">format_date</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">{day:02d}{month}{year}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># → 02072568</span><span class="w">
 
-</span><span class="n">formatted_year_thai</span> <span class="o">=</span> <span class="n">thai_utils</span><span class="o">.</span><span class="n">format_thai_date</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">format_date</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">{year}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># → 2568</span>
+</span><span class="n">formatted_year_thai</span> <span class="o">=</span> <span class="n">thai_utils</span><span class="o">.</span><span class="n">format_thai_date</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">format_date</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">{year}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># → 2568</span><span class="w">
+
+</span><span class="c1"># Fix Thai typing slips that look right on screen (เเ → แ, ํา → ำ, doubled</span><span class="w">
+</span><span class="c1"># marks, zero-width spaces) and squeeze whitespace</span><span class="w">
+</span><span class="n">name</span> <span class="o">=</span> <span class="n">thai_utils</span><span class="o">.</span><span class="n">normalize_thai_text</span><span class="p">(</span><span class="s2">&quot;  แผนกเเม่บ้าน &quot;</span><span class="p">)</span>  <span class="c1"># → แผนกแม่บ้าน</span>
 </pre>
 </div>
 <div class="section" id="bug-tracker">

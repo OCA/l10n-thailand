@@ -4,6 +4,7 @@ It includes features such as:
 
 - Conversion between Arabic and Thai numerals
 - Thai month name and Buddhist calendar (Thai year) conversion
+- Normalization of Thai text typed with look-alike characters
 - Thai font support:
 
     - Font `THBaijam`

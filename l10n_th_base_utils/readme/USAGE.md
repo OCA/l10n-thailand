@@ -29,4 +29,8 @@ formatted_date_numeric_month = thai_utils.format_thai_date(date(2025, 7, 2), mon
 
 formatted_year_thai = thai_utils.format_thai_date(date(2025, 7, 2), format_date="{year}")  # → 2568
 
+# Fix Thai typing slips that look right on screen (เเ → แ, ํา → ำ, doubled
+# marks, zero-width spaces) and squeeze whitespace
+name = thai_utils.normalize_thai_text("  แผนกเเม่บ้าน ")  # → แผนกแม่บ้าน
+
 ```
