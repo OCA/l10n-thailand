@@ -390,3 +390,44 @@ class TestWithholdingTax(TransactionCase):
         res = invoice.button_wht_certs()
         cert = self.wht_cert.search(res["domain"])
         self.assertEqual(cert.partner_id, self.partner_1)
+
+    def test_07_wht_kept_after_edit_draft_payment(self):
+        price_unit = 1000.0
+        invoice = self._create_invoice(
+            self.partner_1.id,
+            self.expenses_journal.id,
+            "in_invoice",
+            self.expense_account.id,
+            price_unit,
+        )
+        invoice.invoice_line_ids.write({"wht_tax_id": self.wht_3.id})
+        invoice.action_post()
+        payment = self._register_payment(invoice, price_unit)
+        wht_line = payment.move_id.line_ids.filtered("wht_tax_id")
+        self.assertRecordValues(
+            wht_line,
+            [{"wht_tax_id": self.wht_3.id, "tax_base_amount": price_unit}],
+        )
+        payment.action_draft()
+        for vals in [
+            {"date": fields.Date.add(payment.date, days=1)},
+            {"payment_reference": "Edited ref"},
+            {"amount": payment.amount - 10.0},
+        ]:
+            payment.write(vals)
+            writeoff_lines = payment._seek_for_lines()[2]
+            self.assertRecordValues(
+                writeoff_lines,
+                [
+                    {
+                        "account_id": self.wht_account.id,
+                        "balance": -price_unit * 0.03,
+                        "wht_tax_id": self.wht_3.id,
+                        "tax_base_amount": price_unit,
+                    }
+                ],
+            )
+        payment.action_post()
+        payment.wht_move_ids.write({"wht_cert_income_type": "1"})
+        payment.create_wht_cert()
+        self.assertEqual(payment.wht_certs_count, 1)
