@@ -82,8 +82,8 @@ class AccountPaymentRegister(models.TransientModel):
         return payment_vals
 
     def _create_payment_vals_from_batch(self, batch_result):
-        payment_vals = super()._create_payment_vals_from_batch()
-        payment_vals["original_move_ids"] = self.line_ids.mapped("move_id").ids
+        payment_vals = super()._create_payment_vals_from_batch(batch_result)
+        payment_vals["original_move_ids"] = batch_result["lines"].mapped("move_id").ids
         return payment_vals
 
     @api.depends(
